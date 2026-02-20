@@ -1,0 +1,481 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-family: 'Poppins', sans-serif;
+    scroll-behavior: smooth;
+}
+
+header {
+    top: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    width: 100%;
+    padding-inline: 10px;
+    z-index: 10;
+    background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent */
+    transition: background-color 0.3s ease;
+    animation: head 1s 1;
+}
+
+@keyframes head {
+    from {
+        top: -50px;
+    }
+    to {
+        top: 0;
+    }
+}
+
+.header-logo {
+    display: flex;
+    align-items: center;
+    margin-left: 60px;
+}
+
+header img {
+    width: 70px;
+    aspect-ratio: 1/1;
+    border-radius: 50%;
+    box-shadow: 0px 0px 10px black;
+    border: 5px solid  white;
+    margin-inline: 10px;
+}
+
+header p {
+    font-size: 0.8rem;
+    text-shadow: 0px 0px 4px black;
+    font-style: italic;
+    font-family: 'Courgette', cursive;
+    white-space: nowrap;
+}
+
+.ligneGauche {
+    width: 5vw;
+    max-width: 400px;
+    background-color: rgba(17, 17, 208, 0.893);
+    height: 3px;
+    border: none;
+    margin-right: 15px;
+}
+
+.ligneDroite {
+    width: 5vw;
+    max-width: 400px;
+    background-color: rgb(215, 12, 12);
+    height: 3px;
+    border: none;
+    margin-left: 15px;
+}
+
+/* Navigation */
+.navbar {
+    display: flex;
+    align-items: center;
+    margin-right: 180px;
+}
+.navbar a {
+    text-decoration: none;
+    color:  white;
+    padding: 5px 15px;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: color 0.3s ease, transform 0.3s ease;
+    position: relative;
+    margin-left: 10px;
+}
+
+.navbar a:hover {
+    color: rgb(215, 12, 12);
+    transform: translateY(-2px);
+}
+.navbar a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background-color: rgb(215, 12, 12);
+    transition: width 0.3s ease, left 0.3s ease;
+}
+.navbar a:hover::after {
+    width: 100%;
+    left: 0;
+}
+.inscrit {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-right: 20px;
+}
+.inscrit * {
+    color: white;
+    transition: all 1s ease;
+    cursor: grab;
+}
+.inscrit *:hover {
+    transform: scale(1.1);
+}
+.sign {
+    padding: 10px;
+    border-radius: 30px;
+    border: none;
+    background-image: linear-gradient(135deg,  blue, red);
+}
+
+/*partie verticale*/
+.barVerticale {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 80px;
+    height: 100vh;
+    position: fixed;
+    padding-bottom: 200px;
+    background-color: rgba(198, 194, 194, 0.177);
+    gap: 80px;
+    box-shadow: 0px 0px 15px black;
+    animation: barVerti 2s 1;
+}
+@keyframes barVerti {
+    from {
+        left: -100px;
+    }
+    to {
+        left: 0;
+    }
+}
+.barVerticale img {
+    width: 35px;
+    aspect-ratio: 1/1;
+    position: fixed;
+    margin-left: -15px;
+}
+.barVerticale h1 {
+    font-size: 1.1rem;
+}
+
+.hidden-text {
+    position: absolute;
+    left: 90px;
+    width: max-content;
+    opacity: 0;
+    color: white;
+    z-index: 6;
+    font-weight: bold;
+}
+.barVerticale div:hover .hidden-text{
+    opacity: 1;
+    background-color: rgba(0, 0, 0, 0.72);
+    padding-inline: 20px;
+    border-top-right-radius: 30px;
+    border-bottom-right-radius: 30px;
+    border-bottom-left-radius: 100px;
+    border-top-left-radius: 100px;
+}
+
+
+/*section : menu*/
+.SectMenu {
+    margin-top: 70px;
+    margin-left: 80px;
+    z-index: 1;
+}
+
+.ligneTop {
+    margin-top: 50px;
+    width: 40%;
+    height: 4px;
+    background-color: rgb(215, 12, 12);
+    border: none;
+    margin-bottom: 10px;
+}
+.ligneMiddle {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 10px;
+}
+.ligneMiddle hr {
+    width: 60%;
+    height: 4px;
+    background-color: white;
+    box-shadow: 0 0 5px black;
+    border: none;
+}
+.ligneMiddle h2 {
+    font-size: 2rem;
+    color: rgb(215, 12, 12);
+    text-transform: uppercase;
+    font-weight: 700;
+}
+.ligneBottom {
+    width: 90%;
+    height: 4px;
+    background-color: rgba(17, 17, 208, 0.893);
+    border: none;
+    margin-top: 10px;
+}
+.menus-pizza {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 50px 20px;
+    background-color: #f4f4f4;
+}
+
+.recette img {
+    width: 90px;
+    height: 90px;
+    margin: 15px;
+    border-radius: 50%;
+    object-fit: cover;
+    border-radius: 15px;
+    transition: transform 0.5s ease;
+}
+.recette img:hover {
+    transform: scale(1.05);
+}
+.menus-pizza .divRecette {
+    display: flex;
+    flex-direction: row !important;
+    flex-wrap: wrap;
+}
+
+.DivRecette {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+}
+.DivRecette > div {
+    display: flex;
+    margin-top: 20px;
+    background-color: rgba(221, 11, 11, 0.859);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    backdrop-filter: opacity(0.5);
+    justify-content: center;
+    border-radius: 15px;
+    width: 400px;
+    margin-inline: 10px;
+    transition: transform 0.3s linear;
+    z-index: 1;
+}
+
+.recette * {
+    z-index: 1;
+    display: flex;
+}
+.recette:hover {
+    transform: scale(1.05);
+}
+.recette div {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 20px;
+}
+.recette h1 {
+    font-size: 1.2rem;
+    color: goldenrod;
+    margin-bottom: 10px;
+    text-align: center;
+    text-shadow: 0px 0px 4px black;
+}
+.recette .ingredients {
+    font-weight: 600;
+    text-decoration: underline;
+    margin-right: 5px;
+    color: lightgray;
+}
+.recette h2 {
+    font-size: 0.7rem;
+    color: #f0f0f0;
+    width: 150px;
+    margin-bottom: 10px;
+}
+.recette h3 {
+    font-size: 1.2rem;
+    color: maroon;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+
+.separation {
+    display: flex;
+    margin-top: 60px;
+    margin-bottom: 50px;
+}
+.lignePizza {
+    background-color: red;
+}
+.ligneFastfood {
+    background-color: #e45706;
+}
+.ligneWok {
+    background-color: #e47c06;
+}
+.separation hr {
+    position: relative;
+    height: 50px;
+    border: none;
+    width: 80vw;
+    border-top-right-radius: 50px;
+    border-bottom-right-radius: 50px;
+}
+.separation h1 {
+    position: absolute;
+    color: white;
+    margin-left: 60vw;
+    padding: 5px;
+}
+.ligneDessert {
+    background-color: rgb(8, 148, 248);
+}
+.tacos .recette {
+    background-color: #f5980c;
+}
+.rolls .recette {
+    background-color: #e45706;
+}
+.wok .recette {
+    background-color: rgb(209, 52, 9);
+}
+.sandwich .recette {
+    background-color: #f15b04;
+}
+.frite .recette {
+    background-color: rgb(255, 191, 0);
+}
+.menu-boisson .recette {
+    background-color: rgb(147, 197, 206);
+}
+.menu-glaces .recette {
+    background-color: aliceblue;
+}
+
+/* ------------------------------------- */
+/* Nouveaux Styles pour le Toggle-Switch */
+/* ------------------------------------- */
+
+.commande-toggle {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    align-self: center; /* position du switch*/
+    padding: 10px;
+    margin-right: 15px; /* A ajuster*/
+    margin-left: 15px;
+}
+
+.commande-toggle label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: white;
+    white-space: nowrap;
+    margin-bottom: 5px;
+    text-shadow: 0 0 2px black;
+}
+
+/* Cache l'input checkbox standard */
+.commande-switch {
+    opacity: 0;
+    width: 0;
+    height: 0;
+    margin: 0;
+    position: absolute;
+}
+
+.slider {
+    cursor: pointer;
+    width: 50px;
+    height: 26px;
+    background-color: #ccc;
+    border-radius: 26px;
+    position: relative;
+    transition: background-color 0.4s;
+    box-shadow: inset 0 0 4px rgba(0, 0, 0, 0.6);
+}
+
+.slider::before {
+    content: '';
+    position: absolute;
+    height: 22px;
+    width: 22px;
+    left: 2px;
+    bottom: 2px;
+    background-color: white;
+    border-radius: 50%;
+    transition: transform 0.4s;
+}
+
+/* Changement de couleur et déplacement du curseur (slider) quand le switch est coché */
+.commande-switch:checked + .slider {
+    background-color: #4ade80; /* Vert pour 'Ajouté' */
+    box-shadow: 0px 0px 10px #4ade80;
+}
+
+.commande-switch:checked + .slider::before {
+    transform: translateX(24px);
+}
+
+
+.recette:has(.commande-switch:checked) {
+    background-color: #198a42 !important; 
+    color: white; 
+    box-shadow: 0 0 20px rgba(74, 222, 128, 0.6); 
+    border: 2px solid white; 
+    transform: scale(1.05); 
+}
+
+.recette:has(.commande-switch:checked) h1,
+.recette:has(.commande-switch:checked) h2,
+.recette:has(.commande-switch:checked) h3,
+.recette:has(.commande-switch:checked) span {
+    color: white !important;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+}
+
+/*validation*/
+.logo1 {
+    width: 60px;
+    height: 60px;
+}
+
+.validation {
+    position: fixed;
+    bottom: -325px;
+    left: 81px;
+    z-index: 7;
+    background-color: #f0f0f0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.achat img {
+    width: 50px;
+    height: 50px;
+}
+.validation-deco {
+    position: relative;
+    top: -10px;
+    z-index: 6;
+}
+#toggle-button {
+    z-index: 7;
+}
+.validation:has(#toggle-button:checked){
+    bottom: 0;
+}

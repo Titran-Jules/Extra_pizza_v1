@@ -1,0 +1,216 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+body {
+    background-color: #f1f1f1;
+    font-family: 'Arial Black', sans-serif;
+    margin: 0;
+    padding: 20px;
+}
+header {
+    top: 0;
+    left: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    width: 100%;
+    padding-inline: 10px;
+    z-index: 10;
+    background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent */
+    transition: background-color 0.3s ease;
+    animation: head 1s 1;
+}
+
+@keyframes head {
+    from {
+        top: -50px;
+    }
+    to {
+        top: 0;
+    }
+}
+
+.header-logo {
+    display: flex;
+    align-items: center;
+    margin-left: 60px;
+}
+
+header img {
+    width: 70px;
+    aspect-ratio: 1/1;
+    border-radius: 50%;
+    box-shadow: 0px 0px 10px black;
+    border: 5px solid  white;
+    margin-inline: 10px;
+}
+
+header p {
+    font-size: 0.8rem;
+    text-shadow: 0px 0px 4px black;
+    font-style: italic;
+    font-family: 'Courgette', cursive;
+    white-space: nowrap;
+}
+
+.ligneGauche {
+    width: 5vw;
+    max-width: 400px;
+    background-color: rgba(17, 17, 208, 0.893);
+    height: 3px;
+    border: none;
+    margin-right: 15px;
+}
+
+.ligneDroite {
+    width: 5vw;
+    max-width: 400px;
+    background-color: rgb(215, 12, 12);
+    height: 3px;
+    border: none;
+    margin-left: 15px;
+}
+
+/* Navigation */
+.navbar {
+    display: flex;
+    align-items: center;
+    margin-right: 180px;
+}
+.navbar a {
+    text-decoration: none;
+    color:  white;
+    padding: 5px 15px;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: color 0.3s ease, transform 0.3s ease;
+    position: relative;
+    margin-left: 10px;
+}
+
+.navbar a:hover {
+    color: rgb(215, 12, 12);
+    transform: translateY(-2px);
+}
+.navbar a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background-color: rgb(215, 12, 12);
+    transition: width 0.3s ease, left 0.3s ease;
+}
+.navbar a:hover::after {
+    width: 100%;
+    left: 0;
+}
+.inscrit {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-right: 20px;
+}
+.inscrit * {
+    color: white;
+    transition: all 1s ease;
+    cursor: grab;
+}
+.inscrit *:hover {
+    transform: scale(1.1);
+}
+.sign {
+    padding: 10px;
+    border-radius: 30px;
+    border: none;
+    background-image: linear-gradient(135deg,  blue, red);
+}
+
+.all {
+    margin-top: 100px;
+    max-width: 550px;
+    margin-left: 300px;
+    background-color: #ffffff;
+    padding: 25px;
+    border: 5px solid #ffcc00; 
+    border-radius: 15px;
+}
+
+h1 {
+    color: red; 
+    text-align: center;
+    font-size: 28px;
+    margin-top: 0;
+}
+
+hr {
+    border: 2px solid red;
+    width: 60px;
+}
+
+form div {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    color: #333;
+    font-size: 14px;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+}
+
+input[type="text"],
+input[type="tel"],
+input[type="email"],
+input[type="datetime-local"],
+input[type="time"],
+select,
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    box-sizing: border-box;
+    resize: none;
+    font-family: "Poppins", sans-serif; 
+}
+
+
+input:focus, textarea:focus, select:focus {
+    border-color: #ffcc00;
+    outline: none;
+}
+
+input[type="submit"] {
+    background-color: red; 
+    color: white;
+    padding: 15px;
+    width: 100%; 
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+input[type="reset"] {
+    background-color: transparent;
+    color: #666;
+    width: 100%;
+    padding: 10px;
+    border: none;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+input[type="submit"]:hover {
+    background-color: #c41217;
+}
+
+input[type="reset"]:hover {
+    background-color: #666;
+    color: white;
+}
